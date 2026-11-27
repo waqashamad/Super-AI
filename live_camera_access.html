@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Camera Access</title>
+    <style>
+        body {
+            background: #000;
+            color: #0f0;
+            font-family: monospace;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+        video {
+            width: 100%;
+            max-width: 640px;
+            border: 2px solid #0f0;
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #0f0;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h1>کیمرہ ایکسیسنگ...</h1>
+    <button id="startCam">کیمرہ چالو کریں</button>
+    <video id="liveFeed" autoplay playsinline></video>
+
+    <script>
+        const videoElement = document.getElementById('liveFeed');
+        const startBtn = document.getElementById('startCam');
+
+        startBtn.addEventListener('click', async () => {
+            try {
+                // فرنٹ کیمرہ استعمال کریں
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: "user" }
+                });
+                videoElement.srcObject = stream;
+                startBtn.style.display = 'none';
+                alert("کیمرہ کامیابی سے ایکسیس ہو گیا ہے!");
+                console.log("Stream active:", stream);
+            } catch (err) {
+                console.error("کیمرہ ایکسیس میں خرابی:", err);
+                alert("کیمرہ ایکسیس کرنے کے لیے 'Allow' دبائیں۔");
+            }
+        });
+    </script>
+</body>
+</html>
